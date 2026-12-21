@@ -34,7 +34,7 @@ const topics=[
  ['wireDroneDiv','Wire production','Green particles represent wire drones turning acquired matter into wire. Add more if matter accumulates while wire runs low.'],
  ['factoryDiv','Factories','Factories consume wire. If wire accumulates, expand production. Disassemble to recover the investment.'],
  ['swarmSliderDiv','Swarm allocation','Favor Work for throughput or Think to earn gifts. Watch status and adjust if productivity falls.'],
- ['probeDesignDiv','Probe design','The center map lights up surveyed regions in blue. Early distances are magnified; the percentage shows actual coverage. Assign trust before launching. Start with replication and hazard protection, then devote points to speed and exploration. Reassign points to keep production supplied.'],
+ ['probeDesignDiv','Probe design','The swarm spreads from the center in red. Blue stars are still unexplored. Early distances are magnified; the percentage shows actual coverage. Assign trust before launching. Start with replication and hazard protection, then devote points to speed and exploration. Reassign points to keep production supplied.'],
  ['increaseProbeTrustDiv','Probe trust','Spend Yomi to increase the points available for design.'],
  ['combatButtonDiv','Combat','Allocate points to combat if losses to drifters exceed replacements.'],
  ['increaseMaxTrustDiv','Maximum trust','Use honor to raise the limit on probe trust.']

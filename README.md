@@ -32,9 +32,9 @@ The workshop changes as you buy equipment. Cartons stack up when production outp
 
 ![Automated workshop with robotic arms, a price billboard, and a delivery van](docs/screenshots/automation.jpg)
 
-The star map lights up as exploration advances.
+The swarm spreads from the center of the map. Stars turn from blue to red as the swarm reaches them.
 
-![Detail of the 3D map with 46 percent of the universe explored](docs/screenshots/survey.jpg)
+![At 46% explored, the red core of the spiral is surrounded by blue, unexplored stars](docs/screenshots/survey.jpg)
 
 </details>
 

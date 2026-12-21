@@ -33,6 +33,8 @@ export function createSurvey(root){
    add(cx+d*Math.cos(q),cy+d*Math.sin(q)*Math.sin(tilt),cz+d*Math.sin(q)*Math.cos(tilt),.8+random()*1.3);
   }
  }
+ // Rank by distance so the dense core and sparse outskirts both track progress.
+ const distances=positions.filter((_,i)=>i%3===0).map((_,i)=>params[3*i]).sort((a,b)=>a-b);
  const geo=new T.BufferGeometry();
  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
  geo.setAttribute('survey',new T.Float32BufferAttribute(params,3));
@@ -45,16 +47,16 @@ export function createSurvey(root){
   vec4 mv=modelViewMatrix*vec4(position,1.);
   gl_Position=projectionMatrix*mv;
   float d=survey.x;
-  float known=1.-smoothstep(radius-.012,radius+.012,d);
-  float rim=exp(-abs(d-radius)*85.);
+  float known=1.-smoothstep(radius-.014,radius+.014,d);
+  float rim=exp(-abs(d-radius)*78.)*smoothstep(0.,.06,radius);
   float phase=fract(d*3.2-time*.42);
   float wave=pow(phase,10.)*traffic*known;
   float pulse=.8+.2*sin(time*1.6+survey.z*42.);
-  vec3 cold=mix(vec3(.14,.16,.27),vec3(.4,.34,.49),survey.z);
-  vec3 lit=mix(vec3(.09,.52,.95),vec3(.95,.87,.64),pow(survey.z,4.));
-  tint=mix(cold,lit,known)*pulse+vec3(.4,.86,1.)*(rim*.83+wave*.63);
-  tint+=vec3(.87,.55,.26)*exp(-d*22.);
-  gl_PointSize=clamp((survey.y+.38+.4*known+rim)*scale/(-mv.z),1.,8.);
+  vec3 cold=mix(vec3(.08,.19,.42),vec3(.39,.62,.86),survey.z);
+  vec3 lit=mix(vec3(.91,.016,.022),vec3(1.,.18,.045),pow(survey.z,5.));
+  tint=mix(cold,lit,known)*pulse+vec3(1.,.21,.055)*(rim*.84+wave*.55);
+  tint+=vec3(.32,.012,.005)*known*exp(-d*20.);
+  gl_PointSize=clamp((survey.y+.52+.5*known+rim)*scale/(-mv.z),1.,8.);
  }`,fragmentShader:`varying vec3 tint;
  void main(){vec2 p=gl_PointCoord*2.-1.;float r=dot(p,p);
  gl_FragColor=vec4(tint,exp(-3.5*r));}`});
@@ -74,14 +76,17 @@ export function createSurvey(root){
  vertexShader:`attribute float step;uniform float radius,time,scale;varying float fade;
  void main(){float f=fract(step+time*.23);vec4 mv=modelViewMatrix*vec4(position*(f*radius*4.8),1.);
  gl_Position=projectionMatrix*mv;gl_PointSize=clamp(2.8*scale/(-mv.z),1.,5.);fade=smoothstep(.12,.65,f)*(.1+.9*pow(1.-mod(float(gl_VertexID),34.)/34.,3.));}`,
- fragmentShader:`varying float fade;void main(){gl_FragColor=vec4(.45,.87,1.,fade);}`}));
+ fragmentShader:`varying float fade;void main(){gl_FragColor=vec4(1.,.13,.04,fade);}`}));
  root.add(rays);
  root.rotation.x=.22;
  let previous=-1;
  return (dt,game,height)=>{
   const fraction=exploredFraction(game);
   // The first decades of discovery would otherwise be smaller than a pixel.
-  const reach=.045+.255*Math.log10(1+fraction*1e27)/27+.72*Math.sqrt(fraction);
+  const coverage=.12*Math.log10(1+fraction*1e27)/27+.88*fraction;
+  const index=coverage*(distances.length-1),lo=Math.floor(index);
+  const reach=fraction===0?-.02:fraction===1?distances.at(-1)+.08:
+   T.MathUtils.lerp(distances[lo],distances[Math.min(lo+1,distances.length-1)],index-lo);
   const active=game.probeCount>=1&&game.probeSpeed>0&&game.probeNav>0&&fraction<1;
   if(previous<0||fraction<previous)uniforms.radius.value=reach;
   previous=fraction;
