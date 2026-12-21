@@ -10,12 +10,31 @@ This is an independent adaptation, not an official release. Permission to publis
 
 ## Play
 
-If you have a built copy, open `dist/index.html` in a browser with WebGL 2 support. The game runs offline without a server. If you cloned the repository, follow the build instructions below first.
+**[Download the game (ZIP)](https://github.com/kowgli/PaperClip3D/archive/refs/heads/main.zip)**, extract it, and open [`dist/index.html`](dist/index.html) in a browser with WebGL 2 support. If you already cloned the repository, just open that file. No build, Node.js, server, or internet connection is required to play.
 
 - Click **Make Paperclip** to start. **Help** explains the controls you have unlocked.
 - Drag the scene to rotate it and use **+** and **−** to zoom. Click **System Log** to review recent messages.
 - Use the time controls to slow down, pause, or speed up play. Resuming returns to 1x.
 - Progress saves in your browser. Click the autosave countdown to save immediately. Reopen the same file in the same browser profile to continue.
+
+## Screenshots
+
+Start with a hand press and a spool of wire.
+
+![Manual production with the press, wire supply, and pricing controls](docs/screenshots/workshop.jpg)
+
+<details>
+<summary>See how the workshop grows and what comes later (spoilers)</summary>
+
+The workshop changes as you buy equipment. Cartons stack up when production outpaces sales.
+
+![Automated workshop with robotic arms, a price billboard, and a delivery van](docs/screenshots/automation.jpg)
+
+The star map lights up as exploration advances.
+
+![Detail of the 3D map with 46 percent of the universe explored](docs/screenshots/survey.jpg)
+
+</details>
 
 ## Build from source
 
@@ -26,7 +45,7 @@ npm ci
 npm run build
 ```
 
-The build bundles the game, renderer, styles, and audio into `dist/index.html`. Keep `dist/three-LICENSE.txt` alongside it when distributing the build. Generated files in `dist/` are excluded from Git.
+The build bundles the game, renderer, styles, and audio into `dist/index.html`. Keep `dist/three-LICENSE.txt` alongside it when distributing the build. The playable build is tracked in Git. After changing the source, rebuild and commit the updated files in `dist/`.
 
 ## Development and testing
 

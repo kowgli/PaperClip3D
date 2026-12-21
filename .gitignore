@@ -1,6 +1,5 @@
-# Dependencies and generated browser build
+# Dependencies
 node_modules/
-/dist/
 
 # Browser test output (screenshots are written to the project root)
 /start.jpg
