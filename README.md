@@ -1,5 +1,7 @@
 # Universal Paperclips 3D
 
+**[▶ Play online now](https://kowgli.github.io/PaperClip3D/)**
+
 An unofficial clone of [Universal Paperclips](https://www.decisionproblem.com/paperclips/) by Frank Lantz. It uses the original game code and adds a live 3D view, a redesigned interface, time controls, and in-game help.
 
 ## Original author and publication permission
@@ -15,7 +17,7 @@ This is an independent adaptation, not an official release. Permission to publis
 - Click **Make Paperclip** to start. **Help** explains the controls you have unlocked.
 - Drag the scene to rotate it and use **+** and **−** to zoom. Click **System Log** to review recent messages.
 - Use the time controls to slow down, pause, or speed up play. Resuming returns to 1x.
-- Progress saves in your browser. Click the autosave countdown to save immediately. Reopen the same file in the same browser profile to continue.
+- Progress saves in your browser. Click the autosave countdown to save immediately. Return to the same site or offline file in the same browser profile to continue. Online and offline saves are separate.
 
 ## Screenshots
 
