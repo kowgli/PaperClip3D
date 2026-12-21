@@ -1,0 +1,40 @@
+# Dependencies and generated browser build
+node_modules/
+/dist/
+
+# Browser test output (screenshots are written to the project root)
+/start.jpg
+/auto.jpg
+/projects.jpg
+/panels.jpg
+/compact.jpg
+/mobile.jpg
+/planet.jpg
+/space.jpg
+/battle.jpg
+/final.jpg
+/performance.jpg
+/manual.jpg
+/growing.jpg
+/empire.jpg
+/halted.jpg
+/industry.jpg
+/shortage.jpg
+/exploring.jpg
+/test-results/
+/playwright-report/
+/coverage/
+
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Editor and OS metadata
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

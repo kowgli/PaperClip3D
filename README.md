@@ -1,0 +1,41 @@
+# Universal Paperclips 3D
+
+An unofficial clone of [Universal Paperclips](https://www.decisionproblem.com/paperclips/) by Frank Lantz. It uses the original game code and adds a live 3D view, a redesigned interface, time controls, and in-game help.
+
+## Original author and publication permission
+
+**The project maintainer confirms that Frank Lantz, the original author of Universal Paperclips, agreed to the publication of Universal Paperclips 3D.**
+
+This is an independent adaptation, not an official release. Permission to publish this adaptation is separate from the MIT license for the new work in this repository.
+
+## Play
+
+If you have a built copy, open `dist/index.html` in a browser with WebGL 2 support. The game runs offline without a server. If you cloned the repository, follow the build instructions below first.
+
+- Click **Make Paperclip** to start. **Help** explains the controls you have unlocked.
+- Drag the scene to rotate it and use **+** and **−** to zoom. Click **System Log** to review recent messages.
+- Use the time controls to slow down, pause, or speed up play. Resuming returns to 1x.
+- Progress saves in your browser. Click the autosave countdown to save immediately. Reopen the same file in the same browser profile to continue.
+
+## Build from source
+
+Install Node.js and npm, then run these commands in the repository root:
+
+```sh
+npm ci
+npm run build
+```
+
+The build bundles the game, renderer, styles, and audio into `dist/index.html`. Keep `dist/three-LICENSE.txt` alongside it when distributing the build. Generated files in `dist/` are excluded from Git.
+
+## Development and testing
+
+`build.cjs` packages the supplied game in `ref/`. `adapt.cjs` integrates its scripts with the simulation clock in `clock.js`. The 3D scenes live in `world.js`, `empire.js`, and `survey.js`; the interface is in `ui.html` and `style.css`.
+
+With Chrome installed, run `node test.cjs` for a browser smoke test. It uses a temporary profile, checks input and saving, simulates progression, and captures screenshots. It does not play the entire campaign.
+
+## License and credits
+
+- **New work:** The [MIT License](LICENSE) applies to the original contributions made for this 3D adaptation.
+- **Original game:** The source and assets in `ref/`, including their bundled copies, are not relicensed under MIT. They remain the work of their respective rights holders. See the [original game](https://www.decisionproblem.com/paperclips/) for credits.
+- **Three.js:** The renderer is distributed under its own MIT license. The build copies its copyright and license notice to `dist/three-LICENSE.txt`.
